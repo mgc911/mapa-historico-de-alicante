@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa histórico de Alicante</title>
+  <meta name="description" content="Pincha un lugar del mapa y un guía te cuenta qué pasó ahí: de Lucentum al siglo XX.">
+  <meta name="theme-color" content="#8b2252">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="titulo">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <h1>Mapa histórico de Alicante</h1>
+    </div>
+    <nav id="eras" class="eras" aria-label="Épocas"></nav>
+  </header>
+
+  <main id="mapa" aria-label="Mapa de Alicante"></main>
+
+  <section id="bienvenida" class="ficha abierta" aria-live="polite">
+    <div class="asa" aria-hidden="true"></div>
+    <p class="era-chip" style="--c:#8b2252">Tu guía por Alicante</p>
+    <h2>Hola, soy tu guía.</h2>
+    <p>Alicante lleva más de dos mil años mirando al mar. Pincha cualquier punto del mapa y te cuento qué pasó ahí: íberos y romanos, el castillo, la guerra, las Hogueras…</p>
+    <p>Usa los botones de arriba para ver solo una época, o sigue el recorrido en orden desde el principio.</p>
+    <div class="acciones">
+      <button id="empezar" class="boton principal">Empezar el recorrido</button>
+      <button id="explorar" class="boton">Explorar el mapa</button>
+    </div>
+  </section>
+
+  <section id="ficha" class="ficha" aria-live="polite" hidden>
+    <div class="asa" aria-hidden="true"></div>
+    <button id="cerrar" class="cerrar" aria-label="Cerrar">×</button>
+    <p id="ficha-era" class="era-chip"></p>
+    <h2 id="ficha-nombre"></h2>
+    <p id="ficha-fecha" class="fecha"></p>
+    <div id="ficha-historia" class="historia"></div>
+    <div class="acciones">
+      <button id="anterior" class="boton">‹ Anterior</button>
+      <button id="siguiente" class="boton principal">Siguiente ›</button>
+    </div>
+    <p class="enlaces">
+      <a id="ficha-maps" target="_blank" rel="noopener">Cómo llegar</a>
+      <a id="ficha-wiki" target="_blank" rel="noopener">Saber más</a>
+    </p>
+  </section>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="data/lugares.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
